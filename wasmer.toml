@@ -1,0 +1,18 @@
+[package]
+name = "ridhokurniawan/calories-tracker"
+version = "0.1.0"
+description = "OMAD Calories & Workout Tracker"
+
+[dependencies]
+"php/php" = "^8.3"
+
+[fs]
+"/app" = "."
+
+[[command]]
+name = "run"
+module = "php/php:php"
+runner = "wasi"
+
+[command.annotations.wasi]
+main-args = ["-S", "0.0.0.0:8080", "-t", "/app/public"]
